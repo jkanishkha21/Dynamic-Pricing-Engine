@@ -1,5 +1,7 @@
+
 import streamlit as st
 import pandas as pd
+import numpy as np
 import joblib
 
 # Load trained model and feature names
@@ -80,9 +82,18 @@ if st.button("Predict Demand"):
     prediction = model.predict(input_data)[0]
 
     st.subheader("Prediction Result")
-    st.metric("Predicted Product Demand", round(prediction, 2))
+
     st.metric(
-            # Test different selling prices
+        "Predicted Product Demand",
+        round(prediction, 2)
+    )
+
+    st.metric(
+        "Estimated Sales",
+        f"${unit_price * prediction:.2f}"
+    )
+
+    # Test different selling prices
     candidate_prices = np.linspace(
         unit_price * 0.5,
         unit_price * 1.5,
@@ -142,9 +153,9 @@ if st.button("Predict Demand"):
 
     st.dataframe(results_df)
 
+    st.subheader("Revenue Analysis")
+
     st.line_chart(
         results_df.set_index("Price")["Expected Revenue"]
     )
-        "Estimated Sales",
-        f"${unit_price * prediction:.2f}"
-    )
+
