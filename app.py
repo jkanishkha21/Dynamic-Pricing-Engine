@@ -3,7 +3,7 @@ import pandas as pd
 import joblib
 
 # Load trained model and feature names
-model = joblib.load("dynamic_pricing_model.pkl")
+model = joblib.load("dynamic_pricing_model (3).pkl")
 model_features = joblib.load("model_features.pkl")
 
 st.title("Dynamic Pricing Engine")
